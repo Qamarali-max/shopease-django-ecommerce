@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Contact Us - ShopEase{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h3 class="section-title">Contact Us</h3>
+  <div class="row g-4">
+    <div class="col-md-7">
+      <div class="card p-4">
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Name</label>{{ form.name }}</div>
+            <div class="col-md-6"><label class="form-label">Email</label>{{ form.email }}</div>
+            <div class="col-12"><label class="form-label">Subject</label>{{ form.subject }}</div>
+            <div class="col-12"><label class="form-label">Message</label>{{ form.message }}</div>
+          </div>
+          <button type="submit" class="btn btn-brand mt-3">Send Message</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card p-4 mb-3">
+        <h6>Company Information</h6>
+        <p><i class="bi bi-geo-alt"></i> 123 Commerce Street, Bengaluru, India</p>
+        <p><i class="bi bi-telephone"></i> +91 98765 43210</p>
+        <p><i class="bi bi-envelope"></i> support@shopease.example.com</p>
+        <p><i class="bi bi-clock"></i> Mon - Sat: 9:00 AM - 7:00 PM</p>
+      </div>
+      <div class="card p-4 mb-3">
+        <h6>Find Us</h6>
+        <div class="ratio ratio-16x9 bg-light d-flex align-items-center justify-content-center text-muted">
+          Google Maps placeholder
+        </div>
+      </div>
+      <div class="card p-4">
+        <h6>Follow Us</h6>
+        <div class="d-flex gap-3 fs-4">
+          <a href="#" class="text-brand"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-brand"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-brand"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

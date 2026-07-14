@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Order {{ order.order_number }} - ShopEase{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-3">
+    <h4>Order {{ order.order_number }}</h4>
+    <div class="d-flex gap-2">
+      <a href="{% url 'orders:order_invoice' order.order_number %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download"></i> Invoice</a>
+      {% if order.can_cancel %}
+      <a href="{% url 'orders:order_cancel' order.order_number %}" class="btn btn-outline-danger btn-sm" onclick="return confirm('Cancel this order?')">Cancel Order</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if order.status != "cancelled" %}
+  <div class="card p-4 mb-4">
+    <div class="progress progress-track mb-2">
+      <div class="progress-bar bg-brand" style="width:{{ order.status_progress_percent }}%"></div>
+    </div>
+    <div class="d-flex justify-content-between small text-muted flex-wrap">
+      <span>Pending</span><span>Confirmed</span><span>Packed</span><span>Shipped</span><span>Out for Delivery</span><span>Delivered</span>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-danger">This order was cancelled.</div>
+  {% endif %}
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card p-3">
+        <h6>Items</h6>
+        {% for item in order.items.all %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span>{{ item.product_name }} x {{ item.quantity }}</span>
+          <span>₹{{ item.total_price|intcomma }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card p-3 mb-3">
+        <h6>Shipping Address</h6>
+        <p class="mb-1">{{ order.full_name }}</p>
+        <p class="mb-1">{{ order.address_line }}, {{ order.city }}</p>
+        <p class="mb-1">{{ order.state }} - {{ order.zip_code }}, {{ order.country }}</p>
+        <p class="mb-0">{{ order.phone_number }}</p>
+      </div>
+      <div class="card p-3">
+        <h6>Payment</h6>
+        <p class="mb-1">Method: {{ order.get_payment_method_display }}</p>
+        <p class="mb-1">Status: {% if order.is_paid %}<span class="text-success">Paid</span>{% else %}<span class="text-warning">Pending</span>{% endif %}</p>
+        <hr>
+        <div class="d-flex justify-content-between"><span>Subtotal</span><span>₹{{ order.subtotal|intcomma }}</span></div>
+        {% if order.discount_amount %}<div class="d-flex justify-content-between text-success"><span>Discount</span><span>-₹{{ order.discount_amount|intcomma }}</span></div>{% endif %}
+        <div class="d-flex justify-content-between"><span>Shipping</span><span>₹{{ order.shipping_fee|intcomma }}</span></div>
+        <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>₹{{ order.total_amount|intcomma }}</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static humanize %}
+{% block title %}ShopEase - Shop Electronics, Fashion & More{% endblock %}
+{% block content %}
+
+<section class="container my-4">
+  <div class="hero-banner p-4 p-md-5 d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="mb-4 mb-md-0" style="max-width: 560px;">
+      <span class="badge bg-brand mb-3">Big Season Sale</span>
+      <h1 class="display-6">Up to 50% off on Electronics & Fashion</h1>
+      <p class="lead">Discover the latest arrivals across every category — curated for quality, priced for value.</p>
+      <a href="{% url 'products:product_list' %}" class="btn btn-brand btn-lg mt-2">Shop Now <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <i class="bi bi-bag-check" style="font-size: 10rem; opacity:.15;"></i>
+  </div>
+</section>
+
+<section class="container my-5">
+  <h3 class="section-title">Shop by Category</h3>
+  <div class="row g-3">
+    {% for cat in categories %}
+    <div class="col-6 col-md-3 col-lg-auto flex-lg-fill">
+      <a href="{% url 'products:category_detail' cat.slug %}" class="category-card">
+        <i class="bi bi-grid"></i>
+        <span class="fw-medium">{{ cat.name }}</span>
+      </a>
+    </div>
+    {% empty %}
+    <p class="text-muted">Categories coming soon.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container my-5">
+  <h3 class="section-title">Featured Products</h3>
+  <div class="row g-3">
+    {% for product in featured_products %}
+      {% include "products/_product_card.html" %}
+    {% empty %}
+      <p class="text-muted">No featured products yet — add some from the admin dashboard.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="row g-4 align-items-center bg-light rounded-4 p-4">
+    <div class="col-md-4 text-center">
+      <i class="bi bi-truck text-brand" style="font-size:2.5rem;"></i>
+      <h6 class="mt-2">Free Shipping</h6>
+      <p class="small text-muted mb-0">On all orders above ₹999</p>
+    </div>
+    <div class="col-md-4 text-center">
+      <i class="bi bi-arrow-repeat text-brand" style="font-size:2.5rem;"></i>
+      <h6 class="mt-2">Easy Returns</h6>
+      <p class="small text-muted mb-0">7-day hassle-free returns</p>
+    </div>
+    <div class="col-md-4 text-center">
+      <i class="bi bi-shield-check text-brand" style="font-size:2.5rem;"></i>
+      <h6 class="mt-2">Secure Payments</h6>
+      <p class="small text-muted mb-0">100% secure checkout</p>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <h3 class="section-title">New Arrivals</h3>
+  <div class="row g-3">
+    {% for product in new_arrivals %}
+      {% include "products/_product_card.html" %}
+    {% empty %}
+      <p class="text-muted">New arrivals will appear here.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container my-5">
+  <h3 class="section-title">Best Selling Products</h3>
+  <div class="row g-3">
+    {% for product in best_sellers %}
+      {% include "products/_product_card.html" %}
+    {% empty %}
+      <p class="text-muted">Best sellers will appear here once orders start rolling in.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

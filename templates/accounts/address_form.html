@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - ShopEase{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card auth-card p-4">
+    <h3 class="mb-4">{{ title }}</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-12">{{ form.full_name }}</div>
+        <div class="col-12">{{ form.phone_number }}</div>
+        <div class="col-12">{{ form.address_line }}</div>
+        <div class="col-6">{{ form.city }}</div>
+        <div class="col-6">{{ form.state }}</div>
+        <div class="col-6">{{ form.zip_code }}</div>
+        <div class="col-6">{{ form.country }}</div>
+        <div class="col-6">{{ form.address_type }}</div>
+        <div class="col-6 form-check mt-4">{{ form.is_default }} <label class="form-check-label">Set as default</label></div>
+      </div>
+      <button type="submit" class="btn btn-brand w-100 mt-4">Save Address</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

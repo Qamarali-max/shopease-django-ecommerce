@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}My Orders - ShopEase{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h3 class="section-title">My Orders</h3>
+  {% for order in orders %}
+  <div class="card p-3 mb-3">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <div>
+        <strong>{{ order.order_number }}</strong>
+        <div class="small text-muted">Placed on {{ order.created_at|date:"M d, Y" }} &middot; {{ order.items.count }} item(s)</div>
+      </div>
+      <div class="text-end">
+        <span class="badge status-badge-{{ order.status }}">{{ order.get_status_display }}</span>
+        <div class="fw-bold">₹{{ order.total_amount|intcomma }}</div>
+      </div>
+    </div>
+    <a href="{% url 'orders:order_detail' order.order_number %}" class="btn btn-sm btn-outline-brand mt-2 align-self-start">View Details</a>
+  </div>
+  {% empty %}
+  <div class="text-center py-5">
+    <i class="bi bi-bag fs-1 text-muted"></i>
+    <p class="text-muted mt-2">You haven't placed any orders yet.</p>
+    <a href="{% url 'products:product_list' %}" class="btn btn-brand">Start Shopping</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Shopping Cart - ShopEase{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h3 class="section-title">Shopping Cart</h3>
+  {% if items %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      {% for item in items %}
+      <div class="card mb-3 p-3">
+        <div class="row align-items-center g-3">
+          <div class="col-2 col-md-1">
+            {% if item.product.primary_image %}
+            <img src="{{ item.product.primary_image.image.url }}" class="img-fluid rounded">
+            {% else %}<i class="bi bi-image text-muted fs-3"></i>{% endif %}
+          </div>
+          <div class="col-6 col-md-5">
+            <a href="{{ item.product.get_absolute_url }}" class="text-decoration-none text-dark fw-medium">{{ item.product.name }}</a>
+            <div class="small text-muted">₹{{ item.product.discounted_price|intcomma }} each</div>
+          </div>
+          <div class="col-4 col-md-3">
+            <form method="post" action="{% url 'cart_app:cart_update' item.pk %}" class="d-flex">
+              {% csrf_token %}
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-control form-control-sm" style="width:70px;">
+              <button class="btn btn-sm btn-outline-secondary ms-1" type="submit">Update</button>
+            </form>
+          </div>
+          <div class="col-4 col-md-2 fw-bold text-brand">₹{{ item.total_price|intcomma }}</div>
+          <div class="col-2 col-md-1 text-end">
+            <a href="{% url 'cart_app:cart_remove' item.pk %}" class="text-danger"><i class="bi bi-trash fs-5"></i></a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <a href="{% url 'products:product_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Continue Shopping</a>
+    </div>
+    <div class="col-lg-4">
+      <div class="card p-4">
+        <h5 class="mb-3">Order Summary</h5>
+        {% if not coupon %}
+        <form method="post" action="{% url 'cart_app:apply_coupon' %}" class="d-flex gap-2 mb-3">
+          {% csrf_token %}
+          <input type="text" name="coupon_code" class="form-control form-control-sm" placeholder="Coupon code">
+          <button class="btn btn-sm btn-outline-brand" type="submit">Apply</button>
+        </form>
+        {% else %}
+        <div class="alert alert-success d-flex justify-content-between align-items-center py-2">
+          <span>Coupon "{{ coupon.code }}" applied</span>
+          <a href="{% url 'cart_app:remove_coupon' %}" class="text-danger"><i class="bi bi-x-circle"></i></a>
+        </div>
+        {% endif %}
+        <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>₹{{ cart.subtotal|intcomma }}</span></div>
+        {% if discount_amount %}<div class="d-flex justify-content-between mb-2 text-success"><span>Discount</span><span>-₹{{ discount_amount|intcomma }}</span></div>{% endif %}
+        <hr>
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-3"><span>Total</span><span>₹{{ total|intcomma }}</span></div>
+        <a href="{% url 'orders:checkout' %}" class="btn btn-brand w-100">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="bi bi-cart-x fs-1 text-muted"></i>
+    <p class="text-muted mt-2">Your cart is empty.</p>
+    <a href="{% url 'products:product_list' %}" class="btn btn-brand">Start Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

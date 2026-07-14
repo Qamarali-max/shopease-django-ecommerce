@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Invoice {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <div class="card p-4">
+    <div class="d-flex justify-content-between mb-4">
+      <h3>ShopEase</h3>
+      <div class="text-end">
+        <h5>INVOICE</h5>
+        <p class="mb-0">{{ order.order_number }}</p>
+        <p class="text-muted">{{ order.created_at|date:"M d, Y" }}</p>
+      </div>
+    </div>
+    <div class="row mb-4">
+      <div class="col-6">
+        <strong>Billed To:</strong>
+        <p class="mb-0">{{ order.full_name }}</p>
+        <p class="mb-0">{{ order.address_line }}, {{ order.city }}</p>
+        <p class="mb-0">{{ order.state }} - {{ order.zip_code }}</p>
+        <p>{{ order.phone_number }}</p>
+      </div>
+    </div>
+    <table class="table">
+      <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th class="text-end">Total</th></tr></thead>
+      <tbody>
+        {% for item in order.items.all %}
+        <tr><td>{{ item.product_name }}</td><td>₹{{ item.price|intcomma }}</td><td>{{ item.quantity }}</td><td class="text-end">₹{{ item.total_price|intcomma }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="text-end">
+      <p>Subtotal: ₹{{ order.subtotal|intcomma }}</p>
+      {% if order.discount_amount %}<p>Discount: -₹{{ order.discount_amount|intcomma }}</p>{% endif %}
+      <p>Shipping: ₹{{ order.shipping_fee|intcomma }}</p>
+      <h5>Total: ₹{{ order.total_amount|intcomma }}</h5>
+    </div>
+    <button class="btn btn-brand no-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+</div>
+{% endblock %}

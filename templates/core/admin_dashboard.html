@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Admin Dashboard - ShopEase{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <h3 class="section-title">Admin Dashboard</h3>
+  <div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+      <div class="stat-card" style="background:#4361ee;"><i class="bi bi-people"></i><h3>{{ total_users }}</h3><span>Total Users</span></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stat-card" style="background:#f77f00;"><i class="bi bi-box-seam"></i><h3>{{ total_products }}</h3><span>Total Products</span></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stat-card" style="background:#2a9d8f;"><i class="bi bi-bag-check"></i><h3>{{ total_orders }}</h3><span>Total Orders</span></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="stat-card" style="background:#e63946;"><i class="bi bi-cash-stack"></i><h3>₹{{ revenue|intcomma }}</h3><span>Revenue</span></div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card p-3">
+        <h6>Recent Orders</h6>
+        <table class="table table-sm">
+          <thead><tr><th>Order #</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr>
+              <td><a href="/admin/orders/order/{{ order.pk }}/change/">{{ order.order_number }}</a></td>
+              <td>{{ order.user.username }}</td>
+              <td>₹{{ order.total_amount|intcomma }}</td>
+              <td><span class="badge status-badge-{{ order.status }}">{{ order.get_status_display }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-muted text-center">No orders yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card p-3">
+        <h6>Low Stock Products</h6>
+        <table class="table table-sm">
+          <thead><tr><th>Product</th><th>Stock</th></tr></thead>
+          <tbody>
+            {% for product in low_stock_products %}
+            <tr>
+              <td><a href="/admin/products/product/{{ product.pk }}/change/">{{ product.name }}</a></td>
+              <td><span class="badge bg-danger">{{ product.stock }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="2" class="text-muted text-center">All stock levels healthy.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p class="text-muted mt-3 small">For full product/order/user management, use the <a href="/admin/">Django Admin panel</a>.</p>
+</div>
+{% endblock %}
